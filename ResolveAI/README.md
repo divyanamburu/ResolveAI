@@ -1,59 +1,97 @@
-# ResolveAI — Hackathon MVP
+# ResolveAI – Intelligent Customer Support Agent
 
-A software-only customer support agent with a React dashboard, Express API, Groq-powered responses, ticket management, and Hindsight retain/recall integration.
+### The Customer Support Agent That Remembers, Learns and Resolves.
 
-## Requirements
-- Node.js 20+
-- Groq API key
-- Hindsight Cloud API key and bank access
-- Band Desktop installed separately if required by the event rules
+ResolveAI is an AI-powered customer support platform designed to help businesses manage customer conversations, remember previous interactions, and organize support tickets in one place.
 
-## Setup (Windows / VS Code)
-1. Extract this ZIP.
-2. Open the `ResolveAI` folder in VS Code.
-3. Open Terminal → New Terminal.
-4. Run:
-   ```bash
-   npm install
-   npm run install:all
-   ```
-5. In VS Code Explorer, open `server/.env.example`, copy it and create a new file named `.env` in the same `server` folder.
-6. Add your real keys to `server/.env`:
-   - `GROQ_API_KEY`
-   - `HINDSIGHT_API_KEY`
-   Keep the other values as shown. Never commit `.env` to GitHub.
-7. Run from the project root:
-   ```bash
-   npm run dev
-   ```
-8. Open `http://localhost:5173`. Backend health: `http://localhost:5000/api/health`.
+## Problem Statement
 
-## Hindsight setup
-- Create/sign in to Hindsight Cloud and copy the API key from its connection/API page.
-- Set `HINDSIGHT_BASE_URL=https://api.hindsight.ai`
-- Set `HINDSIGHT_API_KEY=...`
-- Keep `HINDSIGHT_BANK_ID=resolveai-support-demo`
-- The backend calls `recall()` before generating a response and `retain()` after the response.
-- The Memory Activity panel shows the number of recalled memories and whether retaining succeeded.
-- If Hindsight is not configured, the dashboard still opens, but the real memory demonstration is not active.
+Traditional customer support systems often require customers to repeat their issues across multiple conversations. This can create delays, frustration, and inefficient support operations.
 
-## Groq setup
-- Create an API key in Groq Console.
-- Put it in `GROQ_API_KEY`.
-- The default model is `openai/gpt-oss-120b`; if your account does not have access, set `GROQ_MODEL` to a model currently available in your Groq console.
+## Our Solution
 
-## Demo flow
-1. Open AI Support and select Aarav Mehta.
-2. Send: `My refund for order 7842 is still pending. I contacted support last week and was told it would be checked.`
-3. Wait for the assistant reply and check Memory Activity: Recall + Retain.
-4. Send: `I contacted you about this before. What do you remember?`
-5. Show that the same customer context is recalled. Do not switch customer IDs between the two messages.
-6. Show Tickets and Memory Center.
-7. Create a sample ticket and change its status.
+ResolveAI combines conversational AI, persistent customer memory, and ticket management to provide a more continuous and organized customer support experience.
 
-## Important
-- The sample customers and tickets are fictional demo data.
-- The starter does not connect to a real company CRM, payment gateway, email or order database.
-- Do not claim refunds are actually processed or customer accounts changed.
-- Add `.env` to `.gitignore` before pushing to GitHub.
-- For a real deployment, add authentication, authorization, rate limiting, validation, privacy controls and a production database.
+## Key Features
+
+- **AI-Powered Support:** Conversational assistance for customer queries.
+- **Persistent Customer Memory:** Uses Hindsight to retain and recall useful customer context.
+- **Smart Ticket Management:** Create and manage customer support tickets.
+- **Ticket Priority:** Organize issues based on priority.
+- **Ticket Status Tracking:** Track open, in-progress, and resolved tickets.
+- **Customer Profiles:** Maintain customer-specific conversation context.
+- **Support Dashboard:** View ticket activity and support performance.
+- **Modern Interface:** Clean and easy-to-use React dashboard.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Node.js, Express.js |
+| AI Integration | Groq API |
+| Memory | Hindsight |
+| Styling | CSS |
+| Data Storage | JSON demo data |
+
+## System Architecture
+
+Customer → React Frontend → Express Backend → Groq AI
+
+The backend also connects with Hindsight to recall relevant customer context and retain new conversation information.
+
+The ticket management module handles ticket creation and status updates.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/divyanamburu/ResolveAI.git
+cd ResolveAI
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+npm run install:all
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file inside the `server` folder using `.env.example`.
+
+Add your API credentials:
+
+```env
+PORT=5000
+GROQ_API_KEY=your_groq_api_key
+GROQ_MODEL=openai/gpt-oss-120b
+HINDSIGHT_BASE_URL=https://api.hindsight.ai
+HINDSIGHT_API_KEY=your_hindsight_api_key
+HINDSIGHT_BANK_ID=resolveai-support-demo
+```
+
+### 4. Start the application
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+## Future Enhancements
+
+- Integration with real business CRM systems.
+- Live order and refund status verification.
+- Human support agent handoff.
+- Advanced customer sentiment analysis.
+- Multilingual customer support.
+- Advanced analytics and reporting.
+
+## Project Goal
+
+Our goal is to transform customer conversations into organized customer resolutions by combining AI assistance, persistent memory, and support ticket workflows.
+
+**ResolveAI – From Customer Conversations to Customer Resolution.**
